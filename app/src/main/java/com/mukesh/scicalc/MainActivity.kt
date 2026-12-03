@@ -180,6 +180,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun backspace() {
         if (expression.isNotEmpty()) {
+            // Once the user edits a result it is an ordinary expression again.
+            // Leaving lastWasResult set made the next digit wipe it, so "12"
+            // -> backspace -> "5" gave 5 instead of 15.
+            lastWasResult = false
             expression = expression.dropLast(1)
             b.tvExpression.text = expression
             liveResult()
