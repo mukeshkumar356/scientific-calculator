@@ -186,7 +186,14 @@ class MainActivity : AppCompatActivity() {
             lastWasResult = false
             expression = expression.dropLast(1)
             b.tvExpression.text = expression
-            liveResult()
+            if (expression.isEmpty()) {
+                // Nothing left to evaluate: don't leave the old live result on
+                // screen, and don't let onOp()/onFunction() silently reuse it.
+                result = ""
+                b.tvResult.text = "0"
+            } else {
+                liveResult()
+            }
         }
     }
 
