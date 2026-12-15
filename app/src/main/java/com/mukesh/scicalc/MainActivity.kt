@@ -114,8 +114,12 @@ class MainActivity : AppCompatActivity() {
 
     private fun onDigit(d: String) {
         if (lastWasResult && (d == "." || d.first().isDigit())) {
-            expression = ""; lastWasResult = false
+            expression = ""
         }
+        // Whatever is typed next, the result is now part of an ordinary
+        // expression. Leaving the flag set after "(", ")", "π" or "e" made the
+        // following digit wipe the whole expression: "5" "=" "π" "2" gave 2.
+        lastWasResult = false
         expression += d
         b.tvExpression.text = expression
         liveResult()
